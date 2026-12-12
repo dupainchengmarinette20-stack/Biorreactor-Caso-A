@@ -230,7 +230,76 @@
 
 <p>Los cálculos manuales coinciden, dentro del redondeo, con los resultados obtenidos en la <a href="https://jacattzin.github.io/biorreactor-br01/">aplicación BR-01</a>.</p>
 
-    
+<h3>1.4. Conductancia térmica requerida</h3>
+
+<p><i>UA</i> = <i>Q̇</i><sub>dis</sub> / Δ<i>T</i><sub>ml</sub></p>
+
+<p><i>UA</i> = 41.41 / 7.21</p>
+
+<p><strong>Resultado: 5.74 [kW/K].</strong></p>
+
+<p>Esta conductancia térmica representa el valor mínimo requerido para retirar la carga térmica de diseño del biorreactor.</p>
+
+<h3>1.5. Comparación de los mecanismos de transferencia de calor durante SIP</h3>
+
+<p>Durante la esterilización, el vapor se encuentra a 127.4 [°C] y el ambiente a 40 [°C]. Se analiza la pared sin aislamiento, considerando acero inoxidable con una emisividad de 0.3.</p>
+
+<p>Con los resultados de BR-01 y el balance térmico de la pared, se estima una temperatura superficial de 126.93 [°C].</p>
+
+<p><strong>Conducción:</strong></p>
+
+<p><i>q</i>″<sub>cond</sub> = 668.61 [W/m²]</p>
+
+<p><strong>Convección natural:</strong></p>
+
+<p><i>q</i>″<sub>conv</sub> = 396.38 [W/m²]</p>
+
+<p><strong>Radiación:</strong></p>
+
+<p><i>q</i>″<sub>rad</sub> = 272.23 [W/m²]</p>
+
+<p>En estado estacionario, el flujo de calor por conducción a través de la pared equivale a la suma de las pérdidas por convección y radiación hacia el ambiente.</p>
+
+<p>La convección natural representa la mayor pérdida hacia el exterior, seguida de la radiación. Por ello, es necesario incorporar aislamiento térmico.</p>
+
+<figure>
+<img src="mecanismos-sip.png.png" style="max-width:100%;" alt="Mecanismos de transferencia de calor durante SIP">
+<figcaption>Figura 3a. Mecanismos de transferencia de calor durante SIP.</figcaption>
+</figure>
+
+<figure>
+<img src="conveccion-sip.png.png" style="max-width:100%;" alt="Convección natural durante SIP">
+<figcaption>Figura 3b. Resultados de convección natural durante SIP.</figcaption>
+</figure>
+
+<figure>
+<img src="condensacion-sip.png.png" style="max-width:100%;" alt="Condensación de vapor durante SIP">
+<figcaption>Figura 3c. Condensación del vapor en la chaqueta.</figcaption>
+</figure>
+
+<h3>1.6. Comparación entre flujo paralelo y contracorriente</h3>
+
+<p>Como propuesta preliminar para el enfriamiento del producto, se considera caldo a 30 [°C] que debe enfriarse hasta 6 [°C], utilizando agua fría que entra a 2 [°C] y sale a 14 [°C].</p>
+
+<p><strong>Contracorriente:</strong></p>
+
+<p>Δ<i>T</i><sub>ml</sub> = (16 − 4) / ln(16/4) = 8.66 [K]</p>
+
+<p><strong>Flujo paralelo:</strong></p>
+
+<p>Δ<i>T</i><sub>1</sub> = 28 [K]</p>
+
+<p>Δ<i>T</i><sub>2</sub> = −8 [K]</p>
+
+<p>El flujo paralelo no permite alcanzar las temperaturas de salida propuestas. Por ello, se selecciona preliminarmente el arreglo a contracorriente, que se verificará en el diseño del intercambiador de calor.</p>
+
+<h3>1.7. Aplicaciones biotecnológicas</h3>
+
+<ul>
+<li>Control de temperatura durante la fermentación de <i>Saccharomyces cerevisiae</i>.</li>
+<li>Esterilización del medio de cultivo mediante vapor.</li>
+<li>Enfriamiento del producto después de la fermentación.</li>
+</ul>    
 <hr>
 
 <h2>Tema 2. Conducción</h2>
