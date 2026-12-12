@@ -170,5 +170,65 @@
 <p>Fuente: <a href="https://jacattzin.github.io/biorreactor-br01/">Aplicación Biorreactor BR-01</a>, Castillo Torres (2026).</p>
 
 
+<hr>
+
+<h2>Tema 1. Mecanismos de transferencia de calor</h2>
+
+<h3>1.1. Calor metabólico</h3>
+
+<p>Se utiliza la correlación de Cooney para determinar el calor generado por el metabolismo de la levadura.</p>
+
+<p><i>Q̇<sub>met</sub></i> = 460 × <i>OUR</i> × <i>V</i></p>
+
+<p><i>Q̇<sub>met</sub></i> = (460 × 0.070 × 3000) / 3600</p>
+
+<p><b>Resultado:</b> 26.83 [kW].</p>
+
+<h3>1.2. Balance de energía</h3>
+
+<p><i>Q̇<sub>neto</sub></i> = <i>Q̇<sub>met</sub></i> + <i>Q̇<sub>ag</sub></i> − <i>Q̇<sub>evap</sub></i> − <i>Q̇<sub>sens</sub></i></p>
+
+<p><i>Q̇<sub>neto</sub></i> = 26.83 + 3.40 − (−3.63) − (−0.65)</p>
+
+<p><b>Resultado:</b> 34.51 [kW].</p>
+
+<p>Debido a las condiciones de temperatura y humedad del aire, los términos de evaporación y calor sensible representan aportes de calor al caldo en el modelo.</p>
+
+<h3>Carga térmica de diseño</h3>
+
+<p><i>Q̇<sub>dis</sub></i> = 1.20 × <i>Q̇<sub>neto</sub></i></p>
+
+<p><i>Q̇<sub>dis</sub></i> = 1.20 × 34.51</p>
+
+<p><b>Resultado:</b> 41.41 [kW].</p>
+
+<h3>1.3. Diferencia de temperatura media logarítmica</h3>
+
+<p><i>ΔT<sub>ml</sub></i> = (10 − 5) / ln(10/5)</p>
+
+<p><b>Resultado:</b> 7.21 [K].</p>
+
+<h3>Flujo másico del agua de enfriamiento</h3>
+
+<p><i>ṁ</i> = <i>Q̇<sub>dis</sub></i> / (<i>c<sub>p</sub></i> × <i>ΔT</i>)</p>
+
+<p><i>ṁ</i> = 41.41 / (4.18 × 5)</p>
+
+<p><b>Resultado:</b> 1.98 [kg/s].</p>
+
+<h3>Tiempo de sobrecalentamiento</h3>
+
+<p>Se considera una masa de caldo de 3000 [kg] y un calor específico aproximado de 4.18 [kJ/(kg K)].</p>
+
+<p><i>t</i> = <i>mc<sub>p</sub>ΔT</i> / <i>Q̇<sub>neto</sub></i></p>
+
+<p><i>t</i> = (3000 × 4.18 × 7) / (34.51 × 60)</p>
+
+<p><b>Resultado:</b> 42.39 [min].</p>
+
+<p>Si falla el enfriamiento, el cultivo podría alcanzar 37 [°C] en aproximadamente 42 [min], según las condiciones iniciales consideradas.</p>
+
+<p>Los cálculos manuales coinciden, dentro del redondeo, con los resultados obtenidos en la <a href="https://jacattzin.github.io/biorreactor-br01/">aplicación BR-01</a>.</p>
+
 </body>
 </html>
