@@ -402,5 +402,122 @@
     <li><a href="https://eclass.krs.co.kr/krrules/krrules2021/data/data_other/ENGLISH/gc33e000.pdf">Korean Register. Guidances of Heat Transfer Analysis, tabla 2.12.</a></li>
 </ul>
 
+<hr>
+
+<h2>Tema 3. Convección</h2>
+
+<h3>3.1. Convección forzada</h3>
+
+<p>La agitación del caldo y la circulación del agua en la chaqueta favorecen la transferencia de calor por convección forzada.</p>
+
+<table border="1" cellpadding="8" style="border-collapse:collapse; width:100%;">
+    <tr style="background-color:#008b8b; color:white;">
+        <th>Parámetro</th><th>Resultado BR-01</th>
+    </tr>
+    <tr><td><i>Re</i> del impulsor</td><td>8.39 × 10<sup>5</sup></td></tr>
+    <tr><td><i>Re</i> del agua</td><td>20930</td></tr>
+    <tr><td><i>h<sub>caldo</sub></i></td><td>5370 [W/(m² K)]</td></tr>
+    <tr><td><i>h<sub>agua</sub></i></td><td>1439 [W/(m² K)]</td></tr>
+    <tr><td><i>h<sub>serpentín</sub></i></td><td>5737 [W/(m² K)]</td></tr>
+    <tr><td>Caudal del agua</td><td>7.13 [m³/h]</td></tr>
+    <tr><td>Velocidad del agua</td><td>0.265 [m/s]</td></tr>
+</table>
+
+<p>El número de Reynolds del agua indica flujo turbulento. La resistencia dominante corresponde al lado del agua de la chaqueta.</p>
+
+<h3>Coeficiente global de transferencia de calor</h3>
+
+<p>Las resistencias térmicas se suman en serie:</p>
+
+<p>1/<i>U</i> = 1/<i>h<sub>caldo</sub></i> + <i>R<sub>f</sub></i> + <i>e/k</i> + <i>R<sub>f</sub></i> + 1/<i>h<sub>agua</sub></i></p>
+
+<p>Utilizando una conductividad aproximada de 16.3 [W/(m K)] para reproducir el modelo BR-01:</p>
+
+<p><i>U</i> = 1 / (1/5370 + 0.0002 + 0.008/16.3 + 0.0002 + 1/1439)</p>
+
+<p><b>Resultado manual:</b> 564.35 [W/(m² K)].</p>
+
+<p><b>Resultado de BR-01:</b> 564 [W/(m² K)].</p>
+
+<h3>Área requerida de la chaqueta</h3>
+
+<p><i>A<sub>req</sub></i> = <i>Q̇<sub>dis</sub></i> / (<i>UΔT<sub>ml</sub></i>)</p>
+
+<p><i>A<sub>req</sub></i> = 41410 / (564 × 7.21) = 10.18 [m²].</p>
+
+<p>BR-01 obtiene 10.17 [m²] con los valores internos sin redondear.</p>
+
+<h3>Capacidad de enfriamiento</h3>
+
+<p><i>Q̇</i> = <i>UAΔT<sub>ml</sub></i></p>
+
+<p><i>Q̇</i> = (564 × 10.43 × 7.21) / 1000 = 42.41 [kW].</p>
+
+<p>Margen de área = ((10.43 − 10.17) / 10.17) × 100 = 2.56 [%].</p>
+
+<p>La chaqueta cumple con la carga de diseño de 41.41 [kW], siempre que se disponga del agua de enfriamiento a las temperaturas especificadas. No se requiere serpentín en esta condición de simulación.</p>
+
+<figure>
+    <a href="conveccion-1.png.png">
+        <img src="conveccion-1.png.png" alt="Resultados de convección en BR-01" style="width:100%; max-width:1000px;">
+    </a>
+    <figcaption>Figura 8. Evidencia del análisis de convección en BR-01.</figcaption>
+</figure>
+
+<h3>3.2. Convección natural</h3>
+
+<p>Para una temperatura superficial de 45 [°C] y una temperatura ambiente de 40 [°C], la aplicación obtiene:</p>
+
+<ul>
+    <li><i>Ra</i> = 2.33 × 10<sup>9</sup>.</li>
+    <li><i>h<sub>natural</sub></i> = 1.99 [W/(m² K)].</li>
+    <li><i>h<sub>radiación</sub></i> = 6.42 [W/(m² K)].</li>
+</ul>
+
+<p><i>q″<sub>conv</sub></i> = 1.99 × (45 − 40) = 9.95 [W/m²].</p>
+
+<p><i>q″<sub>rad</sub></i> = 6.42 × (45 − 40) = 32.10 [W/m²].</p>
+
+<p>En estas condiciones, la radiación constituye la mayor contribución a la pérdida superficial de calor.</p>
+
+<h3>3.3. Convección externa y línea de vapor</h3>
+
+<p>Con viento de 2 [m/s] sobre una placa de 2.4 [m], BR-01 obtiene <i>Re<sub>L</sub></i> = 2.15 × 10<sup>5</sup> y un coeficiente de convección de 3.1 [W/(m² K)].</p>
+
+<p>Para estimar las pérdidas de una línea de vapor de 5 [m], se supone un radio exterior del tubo de 0.030 [m], aislamiento de 50 [mm], conductividad de 0.044 [W/(m K)] y coeficiente exterior combinado aproximado de 8.41 [W/(m² K)].</p>
+
+<p><i>R<sub>aislante</sub></i> = ln(0.080/0.030) / (2π × 0.044 × 5) = 0.7096 [K/W].</p>
+
+<p><i>R<sub>ext</sub></i> = 1 / (8.41 × 2π × 0.080 × 5) = 0.0473 [K/W].</p>
+
+<p><i>q</i> = (127.4 − 40) / (0.7096 + 0.0473) = 115.5 [W].</p>
+
+<p>El resultado es una estimación basada en las dimensiones y propiedades supuestas de la línea.</p>
+
+<figure>
+    <a href="conveccion-2.png.png">
+        <img src="conveccion-2.png.png" alt="Convección natural y externa" style="width:100%; max-width:1000px;">
+    </a>
+    <figcaption>Figura 9. Evidencia del análisis de convección externa.</figcaption>
+</figure>
+
+<h3>3.4. Recintos cerrados</h3>
+
+<p>Se considera una cámara horizontal de aire de 3 [mm], situada en un panel de aislamiento de la planta, con superficie caliente inferior a 50 [°C], superficie fría superior a 30 [°C] y área de 0.5 [m²].</p>
+
+<p><i>Ra</i> = <i>gβΔTL³/(να)</i></p>
+
+<p><i>Ra</i> = (9.81 × 0.0032 × 20 × 0.003³) / (16.97 × 10<sup>−6</sup> × 2.39 × 10<sup>−5</sup>) = 41.8.</p>
+
+<p>Al ser menor que 1708, predomina la conducción en la capa de aire según el criterio para recintos horizontales calentados desde abajo.</p>
+
+<p><i>Nu</i> ≈ 1, por lo cual <i>k<sub>ef</sub></i> ≈ <i>k</i>.</p>
+
+<p><i>q</i> = (0.0271 × 0.5 × 20) / 0.003 = 90.3 [W].</p>
+
+<p>Este resultado considera la transferencia a través del aire y desprecia la radiación y los efectos de borde.</p>
+
+<p>Referencias: <a href="https://jacattzin.github.io/biorreactor-br01/">Biorreactor BR-01, Castillo Torres (2026)</a>; correlación de Hollands para recintos horizontales, y propiedades del aire de Korean Register.</p>
+
 </body>
 </html>
