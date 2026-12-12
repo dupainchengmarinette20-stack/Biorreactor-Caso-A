@@ -788,5 +788,311 @@
 <p>Esta selección es coherente con el resultado del Tema 2, donde la temperatura superficial fue de 44.5 [°C], inferior al límite de 45 [°C] establecido para el ejercicio.</p>
 
 <p>Fuente: <a href="https://jacattzin.github.io/biorreactor-br01/">Aplicación Biorreactor BR-01</a>, Castillo Torres (2026), y material de referencia del proyecto.</p>
+
+    <hr>
+
+<h2>Tema 5. Intercambiadores de calor sin cambio de fase</h2>
+
+<h3>5.1. Diseño del enfriador de cosecha</h3>
+
+<p>Se selecciona un intercambiador de placas a contracorriente para enfriar el caldo de Saccharomyces cerevisiae desde 30 hasta 6 [°C]. Las placas de acero inoxidable favorecen la transferencia de calor y facilitan la limpieza del equipo.</p>
+
+<table>
+<tr><th>Parámetro</th><th>Valor</th></tr>
+<tr><td>Flujo másico del caldo</td><td>1 [kg/s]</td></tr>
+<tr><td>Temperatura inicial del caldo</td><td>30 [°C]</td></tr>
+<tr><td>Temperatura objetivo del caldo</td><td>6 [°C]</td></tr>
+<tr><td>Flujo másico del agua helada</td><td>2 [kg/s]</td></tr>
+<tr><td>Temperatura de entrada del agua</td><td>2 [°C]</td></tr>
+<tr><td>Coeficiente global, <i>U</i></td><td>1400 [W/(m² K)]</td></tr>
+<tr><td>Área de simulación, <i>A</i></td><td>8.26 [m²]</td></tr>
+</table>
+
+<h4>Carga térmica del enfriador</h4>
+
+<p><i>Q̇</i> = <i>ṁc</i><sub>p</sub> Δ<i>T</i></p>
+
+<p><i>Q̇</i> = 1 × 4.18 × (30 − 6)</p>
+
+<p><strong>Resultado: 100.32 [kW].</strong></p>
+
+<p>El tiempo aproximado de procesamiento de los 3000 [kg] de caldo es:</p>
+
+<p><i>t</i> = 3000 / 1 = 3000 [s] = 50 [min].</p>
+
+<h3>5.2. Coeficiente global y dimensionamiento de las placas</h3>
+
+<p>Se adoptan placas corrugadas de acero inoxidable 316L, con dimensiones de 0.30 × 0.60 [m], espesor de 0.5 [mm], separación de 2 [mm], diámetro hidráulico aproximado de 4 [mm] y ángulo de corrugación de 45 [°].</p>
+
+<p>Se plantea una configuración de 49 placas totales con 24 canales para cada fluido y 47 placas térmicamente activas.</p>
+
+<p>El flujo másico superficial se calcula mediante:</p>
+
+<p><i>G</i> = <i>ṁ</i> / (24 × 0.30 × 0.002)</p>
+
+<p>Se emplea la correlación de Kumar para placas corrugadas, suponiendo una relación de viscosidades cercana a la unidad.</p>
+
+<p><i>Re</i> = <i>GD</i><sub>h</sub>/<i>μ</i></p>
+
+<p><i>Pr</i> = <i>c</i><sub>p</sub><i>μ/k</i></p>
+
+<p><i>Nu</i> = 0.30<i>Re</i><sup>0.663</sup><i>Pr</i><sup>1/3</sup></p>
+
+<p><i>h</i> = <i>Nuk/D</i><sub>h</sub></p>
+
+<table>
+<tr><th>Propiedad</th><th>Caldo</th><th>Agua</th></tr>
+<tr><td>Viscosidad [Pa s]</td><td>0.0010</td><td>0.0014</td></tr>
+<tr><td>Conductividad [W/(m K)]</td><td>0.60</td><td>0.57</td></tr>
+<tr><td><i>G</i> [kg/(m² s)]</td><td>69.44</td><td>138.89</td></tr>
+<tr><td><i>Re</i> [-]</td><td>277.78</td><td>396.83</td></tr>
+<tr><td><i>Pr</i> [-]</td><td>6.97</td><td>10.27</td></tr>
+<tr><td><i>Nu</i> [-]</td><td>23.89</td><td>34.45</td></tr>
+<tr><td><i>h</i> [W/(m² K)]</td><td>3584.20</td><td>4908.52</td></tr>
+</table>
+
+<p>Ambos números de Reynolds son mayores que 100, por lo que satisfacen la condición de aplicación de la correlación seleccionada.</p>
+
+<p>Considerando un factor de ensuciamiento supuesto de 0.0001 [m² K/W] por lado:</p>
+
+<p>1/<i>U</i> = 1/3584.20 + 0.0001 + 0.0005/16.3 + 0.0001 + 1/4908.52</p>
+
+<p><strong>Resultado: <i>U</i> = 1401.73 [W/(m² K)].</strong></p>
+
+<p>Se adopta un coeficiente global de diseño de 1400 [W/(m² K)].</p>
+
+<h4>Área de transferencia de calor</h4>
+
+<p>Δ<i>T</i><sub>ml</sub> = (16 − 4)/ln(16/4) = 8.66 [K]</p>
+
+<p><i>A</i> = <i>Q̇</i> / (<i>U</i> Δ<i>T</i><sub>ml</sub>)</p>
+
+<p><i>A</i> = 100320 / (1400 × 8.656)</p>
+
+<p><strong>Resultado manual: 8.28 [m²].</strong></p>
+
+<p>La aplicación BR-01 obtiene la temperatura objetivo con un área de 8.26 [m²]. La pequeña diferencia se debe a las propiedades y redondeos empleados.</p>
+
+<p>Área unitaria efectiva de cada placa:</p>
+
+<p><i>A</i><sub>p</sub> = 0.30 × 0.60 = 0.18 [m²]</p>
+
+<p>Se requieren al menos 46 placas activas. Se seleccionan 47 placas activas y 2 placas no activas para obtener igual número de canales por fluido.</p>
+
+<p><strong>Número total de placas: 49.</strong></p>
+
+<p><i>A</i><sub>instalada</sub> = 47 × 0.18 = 8.46 [m²].</p>
+
+<h4>Caídas de presión</h4>
+
+<p>Para una estimación preliminar mediante Darcy-Weisbach, se supone un factor de fricción de Darcy de 0.5 para los canales corrugados y una densidad de 1000 [kg/m³].</p>
+
+<p>Δ<i>P</i> = <i>f</i>(<i>L/D</i><sub>h</sub>)(<i>ρv</i><sup>2</sup>/2)</p>
+
+<p>Velocidad del caldo: 0.06944 [m/s].</p>
+
+<p>Velocidad del agua: 0.13889 [m/s].</p>
+
+<p>Δ<i>P</i><sub>caldo</sub> = 0.5(0.60/0.004)(1000 × 0.06944<sup>2</sup>/2)</p>
+
+<p><strong>Resultado: 0.181 [kPa].</strong></p>
+
+<p>Δ<i>P</i><sub>agua</sub> = 0.5(0.60/0.004)(1000 × 0.13889<sup>2</sup>/2)</p>
+
+<p><strong>Resultado: 0.723 [kPa].</strong></p>
+
+<p>Estas pérdidas corresponden únicamente a los canales. En un diseño industrial deberán verificarse las pérdidas de conexiones, puertos y el factor de fricción del fabricante.</p>
+
+<h3>5.3. Método de efectividad y número de unidades de transferencia</h3>
+
+<p><i>C</i><sub>mín</sub> = 1 × 4180 = 4180 [W/K]</p>
+
+<p><i>C</i><sub>máx</sub> ≈ 2 × 4200 = 8400 [W/K]</p>
+
+<p><i>C</i><sub>r</sub> = <i>C</i><sub>mín</sub>/<i>C</i><sub>máx</sub> = 0.498 [-]</p>
+
+<p><i>NTU</i> = <i>UA/C</i><sub>mín</sub></p>
+
+<p><i>NTU</i> = 1400 × 8.26 / 4180 = 2.77 [-]</p>
+
+<p>Para contracorriente:</p>
+
+<p><i>ε</i> = [1 − exp(−<i>NTU</i>(1 − <i>C</i><sub>r</sub>))] / [1 − <i>C</i><sub>r</sub> exp(−<i>NTU</i>(1 − <i>C</i><sub>r</sub>))]</p>
+
+<p><strong>Efectividad aproximada: 0.857 [-].</strong></p>
+
+<h3>5.4. Comparación de arreglos</h3>
+
+<table>
+<tr><th>Parámetro</th><th>Placas a contracorriente</th><th>Doble tubo paralelo</th></tr>
+<tr><td>Calor retirado [kW]</td><td>100.3</td><td>76.9</td></tr>
+<tr><td>Temperatura final del caldo [°C]</td><td>6.00</td><td>11.60</td></tr>
+<tr><td>Temperatura final del agua [°C]</td><td>13.93</td><td>11.15</td></tr>
+<tr><td><i>ε</i> [-]</td><td>0.857</td><td>0.657</td></tr>
+<tr><td><i>NTU</i> [-]</td><td>2.77</td><td>2.77</td></tr>
+<tr><td><i>C</i><sub>r</sub> [-]</td><td>0.497</td><td>0.497</td></tr>
+<tr><td>Δ<i>T</i><sub>ml</sub> [K]</td><td>8.68</td><td>6.65</td></tr>
+</table>
+
+<figure>
+<img src="intercambiador-placas.png..png" style="max-width:100%;" alt="Intercambiador de placas a contracorriente">
+<figcaption>Figura 16. Simulación del enfriador de placas mediante BR-01.</figcaption>
+</figure>
+
+<figure>
+<img src="intercambiador-paralelo.png" style="max-width:100%;" alt="Intercambiador en flujo paralelo">
+<figcaption>Figura 17. Comparación con el arreglo en flujo paralelo.</figcaption>
+</figure>
+
+<p>La comparación utiliza el mismo coeficiente global y área para ambos arreglos, con el propósito de evaluar el efecto de la dirección del flujo.</p>
+
+<p>En flujo paralelo, la temperatura límite de equilibrio es aproximadamente:</p>
+
+<p><i>T</i><sub>eq</sub> = (1 × 30 + 2 × 2)/(1 + 2) = 11.33 [°C].</p>
+
+<p><strong>Se selecciona el intercambiador de placas a contracorriente</strong> porque alcanza la temperatura objetivo de 6 [°C], mientras que el arreglo paralelo no puede hacerlo con los caudales seleccionados.</p>
+
+<h3>5.5. Torre de enfriamiento</h3>
+
+<figure>
+<img src="torre-enfriamiento.png" style="max-width:100%;" alt="Esquema de torre de enfriamiento">
+<figcaption>Figura 18. Esquema de referencia de la torre de enfriamiento en BR-01.</figcaption>
+</figure>
+
+<h4>Corrección de la presión atmosférica para Palenque</h4>
+
+<p>De acuerdo con INEGI, la cabecera municipal de Palenque se encuentra a una altitud de 80 [m] sobre el nivel del mar.</p>
+
+<p><i>P</i> = 101.325(1 − 2.25577 × 10<sup>−5</sup> × 80)<sup>5.25588</sup></p>
+
+<p><strong>Presión atmosférica estimada: 100.37 [kPa].</strong></p>
+
+<p>Se mantienen las condiciones de diseño adoptadas de 40 [°C] y 70 [%] de humedad relativa como escenario de calor y humedad elevados. No se consideran una medición simultánea del día más caluroso.</p>
+
+<h4>Corrección de la humedad del aire</h4>
+
+<p><i>p</i><sub>v</sub> = 0.70 × 7.382 = 5.168 [kPa]</p>
+
+<p><i>W</i> = 0.622<i>p</i><sub>v</sub>/(<i>P</i> − <i>p</i><sub>v</sub>)</p>
+
+<p>Para la presión de referencia de BR-01:</p>
+
+<p><i>W</i> = 0.622 × 5.168/(78 − 5.168) = 0.04413 [kg/kg de aire seco]</p>
+
+<p>Para Palenque:</p>
+
+<p><i>W</i> = 0.622 × 5.168/(100.37 − 5.168) = 0.03376 [kg/kg de aire seco]</p>
+
+<p>La humedad específica disminuye aproximadamente 23.5 [%] respecto a la presión de referencia de la aplicación.</p>
+
+<p>Suponiendo la misma masa de aire seco y aire de salida saturado a 30 [°C], la diferencia de humedad disminuye de −0.00833 a −0.00629 [kg/kg de aire seco].</p>
+
+<p>La pérdida negativa de agua por evaporación de BR-01, de −5.30 [kg/h], se estima corregida a −4.00 [kg/h] bajo esta hipótesis.</p>
+
+<p>La contribución térmica asociada pasa aproximadamente de −3.63 a −2.74 [kW]. Se conserva la carga de diseño original de 41.41 [kW] como criterio conservador.</p>
+
+<h4>Temperatura de bulbo húmedo</h4>
+
+<p>Se utiliza la ecuación psicrométrica:</p>
+
+<p><i>p</i><sub>v</sub> = <i>p</i><sub>ws</sub>(<i>T</i><sub>bh</sub>) − 0.00066(1 + 0.00115<i>T</i><sub>bh</sub>)<i>P</i>(<i>T</i><sub>amb</sub> − <i>T</i><sub>bh</sub>)</p>
+
+<p>5.168 = <i>p</i><sub>ws</sub>(<i>T</i><sub>bh</sub>) − 0.00066(1 + 0.00115<i>T</i><sub>bh</sub>)(100.37)(40 − <i>T</i><sub>bh</sub>)</p>
+
+<p><strong>Resultado mediante solución numérica: 34.70 [°C].</strong></p>
+
+<h4>Rango y aproximación</h4>
+
+<p>Rango = 25 − 20 = 5 [K].</p>
+
+<p>Aproximación = 20 − 34.70 = −14.70 [K].</p>
+
+<p><strong>Una torre evaporativa no puede entregar agua a 20 [°C] en estas condiciones, porque dicha temperatura es inferior a la temperatura de bulbo húmedo.</strong></p>
+
+<p>Por tanto, no existe un número de Merkel positivo y físicamente viable para el enfriamiento directo de 25 a 20 [°C] en el escenario seleccionado.</p>
+
+<h4>Propuesta alternativa de refrigeración</h4>
+
+<p>Se propone un refrigerador de agua para mantener el circuito de la chaqueta entre 20 y 25 [°C], acompañado de una torre de enfriamiento independiente que retire el calor del condensador del refrigerador.</p>
+
+<p>Se supone un coeficiente de operación frigorífica de 3 [-].</p>
+
+<p><i>Q̇</i><sub>rechazo</sub> = 41.41(1 + 1/3) = 55.21 [kW].</p>
+
+<p>Temperaturas del agua de la torre alternativa: 43 [°C] de entrada y 38 [°C] de salida.</p>
+
+<p>Rango = 43 − 38 = 5 [K].</p>
+
+<p>Aproximación = 38 − 34.70 = 3.30 [K].</p>
+
+<p><i>L</i> = 55.21/(4.18 × 5) = 2.64 [kg/s].</p>
+
+<h4>Método de Merkel</h4>
+
+<p>La entalpía del aire se calcula mediante:</p>
+
+<p><i>h</i><sub>a</sub> = 1.006<i>T</i> + <i>W</i>(2501 + 1.86<i>T</i>)</p>
+
+<p>Entalpía de entrada del aire: 127.19 [kJ/kg de aire seco].</p>
+
+<p>La relación máxima agua/aire se determina analizando el mínimo de la expresión siguiente entre 38 y 43 [°C]:</p>
+
+<p>(<i>L/G</i>)<sub>máx</sub> = mín{[<i>h</i><sub>s</sub>(<i>T</i>) − 127.19]/[4.18(<i>T</i> − 38)]}</p>
+
+<p><strong>Resultado: 3.23 [kg de agua/kg de aire seco].</strong></p>
+
+<p>Se selecciona una relación <i>L/G</i> de 1 [-], por lo que el flujo de aire seco es de 2.64 [kg/s].</p>
+
+<p><i>KaV/L</i> = ∫<sub>38</sub><sup>43</sup> 4.18 d<i>T</i>/[<i>h</i><sub>s</sub> − 127.19 − 4.18(<i>T</i> − 38)]</p>
+
+<table>
+<tr><th><i>T</i> [°C]</th><th><i>h</i><sub>s</sub> [kJ/kg]</th><th><i>h</i><sub>a</sub> [kJ/kg]</th></tr>
+<tr><td>38</td><td>151.36</td><td>127.19</td></tr>
+<tr><td>39</td><td>159.19</td><td>131.37</td></tr>
+<tr><td>40</td><td>167.41</td><td>135.55</td></tr>
+<tr><td>41</td><td>176.03</td><td>139.73</td></tr>
+<tr><td>42</td><td>185.09</td><td>143.91</td></tr>
+<tr><td>43</td><td>194.61</td><td>148.09</td></tr>
+</table>
+
+<p><strong>Número de Merkel aproximado por integración numérica: 0.63 [-].</strong></p>
+
+<h4>Evaporación y agua de reposición</h4>
+
+<p>Se estima la evaporación suponiendo que la mayor parte del calor se elimina mediante calor latente:</p>
+
+<p><i>E</i> = (55.21 × 3600)/2430 = 81.80 [kg/h].</p>
+
+<p>Se supone un arrastre de 0.02 [%] del caudal de circulación.</p>
+
+<p><i>D</i> = 0.0002 × 2.64 × 3600 = 1.90 [kg/h].</p>
+
+<p>Para tres ciclos de concentración:</p>
+
+<p><i>B</i> = <i>E</i>/(3 − 1) − <i>D</i></p>
+
+<p><i>B</i> = 81.80/2 − 1.90 = 39.00 [kg/h].</p>
+
+<p><i>M</i> = <i>E</i> + <i>D</i> + <i>B</i></p>
+
+<p><i>M</i> = 81.80 + 1.90 + 39.00</p>
+
+<p><strong>Agua de reposición estimada: 122.70 [kg/h].</strong></p>
+
+<p>El diseño alternativo corresponde a la carga de la chaqueta durante la fermentación. Si se realiza simultáneamente el enfriamiento de la cosecha, deberá aumentarse la capacidad del sistema frigorífico.</p>
+
+<h3>Conclusión del Tema 5</h3>
+
+<p>El intercambiador de placas a contracorriente permite enfriar la cosecha hasta 6 [°C]. Para las condiciones climáticas adoptadas en Palenque, se requiere refrigeración activa para abastecer la chaqueta a 20 [°C], ya que una torre evaporativa directa no puede alcanzar esa temperatura.</p>
+
+<h3>Referencias consultadas</h3>
+
+<ul>
+<li><a href="https://jacattzin.github.io/biorreactor-br01/">Castillo Torres (2026). Aplicación Biorreactor BR-01.</a></li>
+<li><a href="https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/889463915768.pdf">INEGI. Aspectos geográficos de Chiapas, compendio 2023.</a></li>
+<li><a href="https://handbook.ashrae.org/handbooks/S24/SI/s24_ch40/S24_Ch40_si.aspx">ASHRAE Handbook. Capítulo 40: Cooling Towers.</a></li>
+<li><a href="https://journals.indexcopernicus.com/api/file/viewByFileId/2348445">Correlaciones de transferencia de calor en intercambiadores de placas. Revista Română de Inginerie Civilă (2025).</a></li>
+</ul>
+
 </body>
 </html>
