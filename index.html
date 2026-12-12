@@ -66,7 +66,109 @@
 
     <h2>Bases de diseño</h2>
 
-    <p>Pendiente de completar.</p>
+   
+<p>Se diseñó un biorreactor aerobio de tanque agitado para la producción de levadura de panificación, utilizando el caso A y considerando su instalación en Palenque, Chiapas, México.</p>
+
+<table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%;">
+    <tr style="background-color: #008b8b; color: white;">
+        <th>Parámetro</th>
+        <th>Valor de diseño</th>
+    </tr>
+    <tr>
+        <td>Organismo</td>
+        <td><i>Saccharomyces cerevisiae</i></td>
+    </tr>
+    <tr>
+        <td>Volumen de trabajo, <i>V</i></td>
+        <td>3 [m³]</td>
+    </tr>
+    <tr>
+        <td>Diámetro del tanque, <i>D<sub>T</sub></i></td>
+        <td>1.35 [m]</td>
+    </tr>
+    <tr>
+        <td>Temperatura del cultivo, <i>T</i></td>
+        <td>30 [°C]</td>
+    </tr>
+    <tr>
+        <td>Consumo de oxígeno, <i>OUR</i></td>
+        <td>70 [mmol/(L h)]</td>
+    </tr>
+    <tr>
+        <td>Velocidad de agitación, <i>N</i></td>
+        <td>200 [rpm]</td>
+    </tr>
+    <tr>
+        <td>Aireación</td>
+        <td>1 [vvm]</td>
+    </tr>
+    <tr>
+        <td>Temperatura ambiente, <i>T<sub>amb</sub></i></td>
+        <td>40 [°C]</td>
+    </tr>
+    <tr>
+        <td>Humedad relativa, <i>HR</i></td>
+        <td>70 [%]</td>
+    </tr>
+    <tr>
+        <td>Temperatura de entrada del agua</td>
+        <td>20 [°C]</td>
+    </tr>
+    <tr>
+        <td>Temperatura de salida del agua</td>
+        <td>25 [°C]</td>
+    </tr>
+    <tr>
+        <td>Presión absoluta del vapor, <i>P</i></td>
+        <td>2.5 [bar]</td>
+    </tr>
+    <tr>
+        <td>Área disponible de la chaqueta, <i>A</i></td>
+        <td>10.43 [m²]</td>
+    </tr>
+</table>
+
+<p>La temperatura ambiente y la humedad relativa se adoptaron como condiciones iniciales de diseño. La viabilidad de las temperaturas del agua se verificará en el análisis de la torre de enfriamiento.</p>
+
+<h3>Suposiciones de la aplicación BR-01</h3>
+
+<ul>
+    <li>Presión atmosférica de referencia: 78 [kPa]. Se corregirá posteriormente para Palenque.</li>
+    <li>Dos turbinas Rushton.</li>
+    <li>Pared de acero inoxidable 316L de 8 [mm].</li>
+    <li>Chaqueta con deflector espiral de 50 × 150 [mm].</li>
+    <li>Factor de ensuciamiento de 0.0002 [m² K/W] por lado.</li>
+    <li>Margen de diseño del 20 [%].</li>
+    <li>Aislamiento de lana mineral.</li>
+</ul>
+
+<h2>Esquema del biorreactor</h2>
+
+<figure>
+    <img src="esquema.webp..webp" 
+         alt="Esquema detallado del biorreactor"
+         style="width: 100%; max-width: 1000px;">
+    <figcaption>Figura 1. Esquema del biorreactor diseñado mediante BR-01.</figcaption>
+</figure>
+
+<h2>Evidencias de la simulación inicial</h2>
+
+<figure>
+    <img src="balance-1.webp.png"
+         alt="Resultados del simulador BR-01"
+         style="width: 100%; max-width: 1000px;">
+    <figcaption>Figura 2. Resultados del diseño térmico.</figcaption>
+</figure>
+
+<figure>
+    <img src="balance-2.webp.png"
+         alt="Balance de energía y resistencias térmicas"
+         style="width: 100%; max-width: 1000px;">
+    <figcaption>Figura 3. Balance de energía y resistencias de la chaqueta.</figcaption>
+</figure>
+
+<p>Fuente: <a href="https://jacattzin.github.io/biorreactor-br01/">Aplicación Biorreactor BR-01</a>, Castillo Torres (2026).</p>
+
 
 </body>
 </html>
