@@ -230,5 +230,177 @@
 
 <p>Los cálculos manuales coinciden, dentro del redondeo, con los resultados obtenidos en la <a href="https://jacattzin.github.io/biorreactor-br01/">aplicación BR-01</a>.</p>
 
+    
+<hr>
+
+<h2>Tema 2. Conducción</h2>
+
+<h3>2.1. Propiedades térmicas de los materiales</h3>
+
+<table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%;">
+    <tr style="background-color: #008b8b; color: white;">
+        <th>Material</th>
+        <th><i>k</i> [W/(m K)]</th>
+        <th><i>ρ</i> [kg/m³]</th>
+        <th><i>c<sub>p</sub></i> [J/(kg K)]</th>
+    </tr>
+    <tr><td>Acero inoxidable 316L</td><td>15</td><td>8000</td><td>500</td></tr>
+    <tr><td>Lana mineral</td><td>0.044</td><td>100</td><td>840</td></tr>
+    <tr><td>Caldo (aproximado como agua)</td><td>0.615</td><td>995.5</td><td>4179</td></tr>
+    <tr><td>Aire a 40 [°C]</td><td>0.0271</td><td>1.127</td><td>1005</td></tr>
+</table>
+
+<p>Se utilizan propiedades representativas para los cálculos manuales. La conductividad de la lana mineral depende de la temperatura.</p>
+
+<h3>2.2. Conducción estacionaria y aislamiento</h3>
+
+<p>Se seleccionó lana mineral de 100 [mm] con acabado exterior de pintura y emisividad <i>ε</i> = 0.9.</p>
+
+<ul>
+    <li>Temperatura del vapor: 127.4 [°C].</li>
+    <li>Temperatura superficial: 44.5 [°C].</li>
+    <li>Espesor mínimo requerido: 88.3 [mm].</li>
+    <li>Espesor seleccionado: 100 [mm].</li>
+    <li>Pérdidas de la chaqueta: 429 [W].</li>
+    <li>Pérdidas de la tapa: 115 [W].</li>
+</ul>
+
+<p><i>q<sub>total</sub></i> = 429 + 115 = 544 [W].</p>
+
+<p>El aislamiento seleccionado cumple el límite de 45 [°C] establecido en el ejercicio.</p>
+
+<figure>
+    <a href="aislamiento.webp..png">
+        <img src="aislamiento.webp..png" alt="Gráfica de aislamiento" style="width:100%; max-width:1000px;">
+    </a>
+    <figcaption>Figura 4. Selección del aislamiento térmico mediante BR-01.</figcaption>
+</figure>
+
+<h3>Resistencias térmicas de la pared compuesta</h3>
+
+<p>Para la comparación manual se aproxima la pared como cilindros concéntricos, despreciando el espesor de la pintura y el espacio de la chaqueta. Se utiliza una altura de 2.10 [m].</p>
+
+<p><i>R</i> = ln(<i>r<sub>2</sub>/r<sub>1</sub></i>) / (2π<i>kL</i>)</p>
+
+<p><i>R<sub>acero</sub></i> = ln(0.683/0.675) / (2π × 15 × 2.10) = 0.0000595 [K/W].</p>
+
+<p><i>R<sub>aislante</sub></i> = ln(0.783/0.683) / (2π × 0.044 × 2.10) = 0.23535 [K/W].</p>
+
+<p><i>q</i> = (127.4 − 44.5) / (0.23535 + 0.0000595) = 352.1 [W].</p>
+
+<p>El perfil aproximado de temperatura es de 127.4 [°C] en la cara caliente, 127.38 [°C] en la unión del acero con el aislante y 44.5 [°C] en la superficie exterior.</p>
+
+<p>En el modelo de pared plana, con un área de 9.01 [m²], la resistencia total es de 0.25225 [K/W], por lo que la pérdida estimada es de 328.6 [W]. La diferencia respecto a BR-01 se debe a las simplificaciones geométricas y propiedades adoptadas.</p>
+
+<h3>Radio crítico del aislamiento</h3>
+
+<p>Con un coeficiente de convección natural supuesto de 3 [W/(m² K)]:</p>
+
+<p><i>r<sub>c</sub></i> = <i>k/h</i> = 0.044/3 = 0.0147 [m].</p>
+
+<p>El radio del biorreactor es mayor que el radio crítico, por lo que aumentar el aislamiento reduce la pérdida de calor en este modelo.</p>
+
+<h3>Conducción en la tapa semiesférica</h3>
+
+<p><i>R</i> = (1/<i>r<sub>1</sub></i> − 1/<i>r<sub>2</sub></i>) / (2π<i>k</i>)</p>
+
+<p><i>R</i> = (1/0.683 − 1/0.783) / (2π × 0.044) = 0.6764 [K/W].</p>
+
+<p>Suponiendo la misma temperatura superficial que la chaqueta:</p>
+
+<p><i>q<sub>tapa</sub></i> = (121 − 44.5) / 0.6764 = 113.1 [W].</p>
+
+<p>Este resultado aproximado es cercano a los 115 [W] obtenidos en BR-01.</p>
+
+<h3>2.3. Conducción transitoria</h3>
+
+<p>El número de Biot y la difusividad térmica se calculan mediante:</p>
+
+<p><i>Bi</i> = <i>hL<sub>c</sub>/k</i></p>
+
+<p><i>α</i> = <i>k/(ρc<sub>p</sub>)</i></p>
+
+<h4>Capa de sustrato: placa</h4>
+
+<p><i>Bi</i> = (500 × 0.020) / 0.30 = 33.33.</p>
+
+<p><i>α</i> = 0.30 / (600 × 2500) = 2 × 10<sup>−7</sup> [m²/s].</p>
+
+<figure>
+    <a href="placa.webp.png">
+        <img src="placa.webp.png" alt="Conducción transitoria en placa" style="width:100%; max-width:750px;">
+    </a>
+    <figcaption>Figura 5. Calentamiento de la capa de sustrato.</figcaption>
+</figure>
+
+<h4>Bolsa de grano: cilindro</h4>
+
+<p><i>Bi</i> = (500 × 0.040) / 0.30 = 66.67.</p>
+
+<figure>
+    <a href="cilindro.webp.png">
+        <img src="cilindro.webp.png" alt="Conducción transitoria en cilindro" style="width:100%; max-width:750px;">
+    </a>
+    <figcaption>Figura 6. Calentamiento de la bolsa de grano.</figcaption>
+</figure>
+
+<h4>Perla de alginato: esfera</h4>
+
+<p><i>Bi</i> = (4500 × 0.0015) / 0.58 = 11.64.</p>
+
+<p><i>α</i> = 0.58 / (1020 × 4000) = 1.42 × 10<sup>−7</sup> [m²/s].</p>
+
+<figure>
+    <a href="esfera.webp.png">
+        <img src="esfera.webp.png" alt="Conducción transitoria en esfera" style="width:100%; max-width:750px;">
+    </a>
+    <figcaption>Figura 7. Calentamiento de la perla de alginato.</figcaption>
+</figure>
+
+<h3>Comparación de resultados</h3>
+
+<table border="1" cellpadding="8" style="border-collapse:collapse; width:100%;">
+    <tr style="background-color:#008b8b;color:white;">
+        <th>Parámetro</th><th>Placa</th><th>Cilindro</th><th>Esfera</th>
+    </tr>
+    <tr><td><i>L<sub>c</sub></i> [mm]</td><td>20</td><td>40</td><td>1.5</td></tr>
+    <tr><td><i>k</i> [W/(m K)]</td><td>0.30</td><td>0.30</td><td>0.58</td></tr>
+    <tr><td><i>ρ</i> [kg/m³]</td><td>600</td><td>600</td><td>1020</td></tr>
+    <tr><td><i>c<sub>p</sub></i> [J/(kg K)]</td><td>2500</td><td>2500</td><td>4000</td></tr>
+    <tr><td><i>h</i> [W/(m² K)]</td><td>500</td><td>500</td><td>4500</td></tr>
+    <tr><td>Temperatura inicial [°C]</td><td>25</td><td>25</td><td>4</td></tr>
+    <tr><td>Temperatura del medio [°C]</td><td>121</td><td>121</td><td>30</td></tr>
+    <tr><td>Temperatura objetivo [°C]</td><td>120</td><td>120</td><td>29.5</td></tr>
+    <tr><td><i>Bi</i></td><td>33.33</td><td>66.67</td><td>11.64</td></tr>
+    <tr><td>Tiempo al objetivo</td><td>68.9 [min]</td><td>119.6 [min]</td><td>8.8 [s]</td></tr>
+    <tr><td>Tiempo simulado [min]</td><td>120</td><td>180</td><td>0.5</td></tr>
+    <tr><td><i>F<sub>0</sub></i> [min]</td><td>62.8</td><td>80.5</td><td>No aplica</td></tr>
+</table>
+
+<p>En las tres geometrías el número de Biot es superior a 0.1, por lo que existen gradientes internos de temperatura y se requiere el análisis mediante series de Fourier. La esfera alcanza rápidamente su temperatura objetivo debido a su pequeño tamaño.</p>
+
+<h3>Sólido semiinfinito</h3>
+
+<p>Para la lana mineral:</p>
+
+<p><i>α</i> = 0.044 / (100 × 840) = 5.24 × 10<sup>−7</sup> [m²/s].</p>
+
+<p>Después de 10 [min], la distancia característica de penetración del calor es:</p>
+
+<p><i>x</i> = 2√(<i>αt</i>) = 2√(5.24 × 10<sup>−7</sup> × 600) = 0.0355 [m].</p>
+
+<p>Utilizando la función error, para una temperatura inicial de 40 [°C] y una superficie idealizada a 127.4 [°C], se estima una temperatura de 53.75 [°C] a esa profundidad. Es una aproximación válida como estimación inicial, pues la profundidad es menor que el espesor del aislante.</p>
+
+<h3>Fuentes consultadas</h3>
+
+<ul>
+    <li><a href="https://jacattzin.github.io/biorreactor-br01/">Castillo Torres (2026). Biorreactor BR-01.</a></li>
+    <li><a href="https://rti.rockwool.com/siteassets/tools--documentation/products-industrial/product-data-sheets/english/rw-ti-pds-prorox-sl-960-en.pdf">ROCKWOOL. Ficha técnica ProRox SL 960.</a></li>
+    <li><a href="https://annex70.iea-ebc.org/Data/publications/EBC_Annex_14_material_properties.pdf">IEA. Catálogo de propiedades de materiales.</a></li>
+    <li><a href="https://otke-cdn.outokumpu.com/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf">Outokumpu. Supra range datasheet.</a></li>
+    <li><a href="https://vtechworks.lib.vt.edu/bitstream/handle/10919/30286/dissall.pdf">Virginia Tech. Propiedades termofísicas del agua, tabla 4.1.</a></li>
+    <li><a href="https://eclass.krs.co.kr/krrules/krrules2021/data/data_other/ENGLISH/gc33e000.pdf">Korean Register. Guidances of Heat Transfer Analysis, tabla 2.12.</a></li>
+</ul>
+
 </body>
 </html>
