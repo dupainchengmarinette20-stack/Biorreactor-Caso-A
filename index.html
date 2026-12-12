@@ -1094,5 +1094,346 @@
 <li><a href="https://journals.indexcopernicus.com/api/file/viewByFileId/2348445">Correlaciones de transferencia de calor en intercambiadores de placas. Revista Română de Inginerie Civilă (2025).</a></li>
 </ul>
 
+<hr>
+
+<h2>Tema 6. Intercambiadores de calor con cambio de fase</h2>
+
+<h3>6.1. Ebullición y efecto de la presión atmosférica</h3>
+
+<p>La ebullición es un mecanismo de transferencia de calor en el que el líquido experimenta un cambio de fase al recibir energía térmica.</p>
+
+<p>Se compara la presión atmosférica de referencia de la Ciudad de México con la presión atmosférica estimada de Palenque, Chiapas, de 100.37 [kPa]. Para la simulación se utiliza un valor aproximado de 100 [kPa].</p>
+
+<table>
+<tr>
+<th>Parámetro</th>
+<th>Ciudad de México</th>
+<th>Palenque</th>
+</tr>
+<tr>
+<td>Presión [kPa]</td>
+<td>78</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Temperatura de saturación [°C]</td>
+<td>92.8</td>
+<td>99.6</td>
+</tr>
+<tr>
+<td>Flujo crítico [kW/m²]</td>
+<td>1127</td>
+<td>1245</td>
+</tr>
+<tr>
+<td>Sobrecalentamiento crítico [K]</td>
+<td>21.3</td>
+<td>20.7</td>
+</tr>
+</table>
+
+<p>Diferencia de temperatura de ebullición:</p>
+
+<p>ΔT = 99.6 − 92.8 = 6.8 [K].</p>
+
+<p>Incremento porcentual del flujo crítico:</p>
+
+<p>Incremento = ((1245 − 1127)/1127) × 100 = 10.47 [%].</p>
+
+<p>La mayor presión atmosférica de Palenque produce una mayor temperatura de ebullición del agua respecto a la Ciudad de México.</p>
+
+<h4>Correlación de Rohsenow</h4>
+
+<p>La correlación de Rohsenow permite estimar el flujo de calor durante la ebullición nucleada, considerando las propiedades del fluido y las características de la superficie.</p>
+
+<h4>Correlación de Zuber</h4>
+
+<p>q″<sub>máx</sub> = 0.149 h<sub>fg</sub>ρ<sub>v</sub>[σg(ρ<sub>l</sub> − ρ<sub>v</sub>)/ρ<sub>v</sub><sup>2</sup>]<sup>1/4</sup></p>
+
+<p>El flujo crítico representa el límite asociado a la transición desde la ebullición nucleada hacia condiciones de menor eficiencia de transferencia de calor.</p>
+
+<figure>
+<img src="ebullicion-palenque.png" style="max-width:100%;" alt="Ebullición a la presión atmosférica de Palenque">
+<figcaption>Figura 19. Curvas de ebullición y comparación de presiones atmosféricas mediante BR-01.</figcaption>
+</figure>
+
+<h3>6.2. Esterilización con vapor (SIP)</h3>
+
+<p>El medio de cultivo se calienta antes de la inoculación mediante vapor saturado que condensa en la chaqueta del biorreactor.</p>
+
+<table>
+<tr><th>Parámetro</th><th>Valor</th></tr>
+<tr><td>Volumen de trabajo</td><td>3 [m³]</td></tr>
+<tr><td>Temperatura inicial</td><td>40 [°C]</td></tr>
+<tr><td>Temperatura objetivo</td><td>121 [°C]</td></tr>
+<tr><td>Presión absoluta del vapor</td><td>2.5 [bar]</td></tr>
+<tr><td>Temperatura del vapor</td><td>127.4 [°C]</td></tr>
+<tr><td>Calor latente empleado por BR-01</td><td>2168 [kJ/kg]</td></tr>
+<tr><td>Coeficiente global inicial</td><td>1140 [W/(m² K)]</td></tr>
+</table>
+
+<h4>Energía requerida para calentar el medio</h4>
+
+<p>Se considera una masa de medio de cultivo de 3000 [kg] y un calor específico de 4.18 [kJ/(kg K)].</p>
+
+<p>Q = mc<sub>p</sub>ΔT</p>
+
+<p>Q = 3000 × 4.18 × (121 − 40)</p>
+
+<p><strong>Resultado: 1 015 740 [kJ].</strong></p>
+
+<h4>Masa teórica de vapor</h4>
+
+<p>m<sub>v</sub> = Q/h<sub>fg</sub></p>
+
+<p>m<sub>v</sub> = 1 015 740/2168</p>
+
+<p><strong>Resultado: 468.51 [kg].</strong></p>
+
+<p>Este resultado representa el calentamiento ideal del medio. BR-01 obtiene aproximadamente 490 [kg] de vapor por ciclo, considerando su modelo térmico.</p>
+
+<h4>Comparación del calentamiento con y sin límite de vapor</h4>
+
+<table>
+<tr>
+<th>Parámetro</th>
+<th>Sin límite</th>
+<th>Con límite</th>
+</tr>
+<tr>
+<td>Límite de la válvula [kg/h]</td>
+<td>Sin restricción</td>
+<td>600</td>
+</tr>
+<tr>
+<td>Tiempo de calentamiento [min]</td>
+<td>41</td>
+<td>57</td>
+</tr>
+<tr>
+<td>Demanda pico [kg/h]</td>
+<td>1726</td>
+<td>600</td>
+</tr>
+<tr>
+<td>Vapor por ciclo mostrado [kg]</td>
+<td>490</td>
+<td>490</td>
+</tr>
+<tr>
+<td>F<sub>0</sub> mostrado [min]</td>
+<td>26.0</td>
+<td>26.0</td>
+</tr>
+</table>
+
+<figure>
+<img src="sip-sin-limite.png" style="max-width:100%;" alt="Esterilización sin límite de vapor">
+<figcaption>Figura 20. Simulación de esterilización sin límite de vapor.</figcaption>
+</figure>
+
+<figure>
+<img src="sip-con-limite.png" style="max-width:100%;" alt="Esterilización limitada a 600 kg/h">
+<figcaption>Figura 21. Simulación de esterilización con límite de vapor de 600 [kg/h].</figcaption>
+</figure>
+
+<h4>Selección del límite de vapor</h4>
+
+<p>Reducción de la demanda pico:</p>
+
+<p>Reducción = ((1726 − 600)/1726) × 100</p>
+
+<p><strong>Resultado: 65.24 [%].</strong></p>
+
+<p>Se selecciona un límite de 600 [kg/h], debido a que permite reducir considerablemente la capacidad requerida de la caldera, aunque aumenta el tiempo de calentamiento en 16 [min].</p>
+
+<h4>Letalidad térmica</h4>
+
+<p>F<sub>0</sub> = ∫10<sup>(T(t) − 121.1)/10</sup> dt</p>
+
+<p>La aplicación muestra un valor de F<sub>0</sub> de 26.0 [min] para ambos casos, considerando un periodo de mantenimiento de 20 [min].</p>
+
+<p>El tiempo de calentamiento y mantenimiento con la válvula seleccionada es de aproximadamente 77 [min], sin incluir el enfriamiento posterior.</p>
+
+<p>Estos resultados corresponden a una simulación académica. La eficacia de un ciclo real de esterilización debe comprobarse mediante validación térmica y microbiológica.</p>
+
+<h3>6.3. Condensación en película</h3>
+
+<p>Durante la esterilización, el vapor saturado libera calor latente al condensarse sobre la pared de la chaqueta.</p>
+
+<p>La correlación de Nusselt para condensación laminar sobre una pared vertical es:</p>
+
+<p>h = 0.943[gρ<sub>l</sub>(ρ<sub>l</sub> − ρ<sub>v</sub>)k<sub>l</sub><sup>3</sup>h′<sub>fg</sub>/(μ<sub>l</sub>ΔT L)]<sup>1/4</sup></p>
+
+<p>Los resultados de BR-01 para las condiciones simuladas son:</p>
+
+<ul>
+<li>Coeficiente de condensación inicial durante SIP: 4570 [W/(m² K)].</li>
+<li>Coeficiente global inicial: 1140 [W/(m² K)].</li>
+<li>Coeficiente de condensación de referencia sobre pared, con ΔT de película de 5 [K]: 6684 [W/(m² K)].</li>
+<li>Coeficiente de condensación de referencia sobre tubo de 1 pulgada: 15757 [W/(m² K)].</li>
+</ul>
+
+<h4>Condensador de gases de salida del biorreactor</h4>
+
+<p>Como equipo adicional con cambio de fase se propone un condensador sanitario para reducir la humedad del gas de salida durante la fermentación, antes de su descarga a través del sistema de filtración.</p>
+
+<p>Se adoptan las siguientes condiciones preliminares de diseño:</p>
+
+<ul>
+<li>Temperatura de entrada del gas saturado: 30 [°C].</li>
+<li>Temperatura de salida del gas saturado: 10 [°C].</li>
+<li>Temperatura del agua helada: 2 a 7 [°C].</li>
+<li>Presión atmosférica: 100.37 [kPa].</li>
+<li>Aireación: 1 [vvm], equivalente a 3 [m³/min].</li>
+</ul>
+
+<p>Se supone que el caudal volumétrico de aire está referido a las condiciones ambientales de diseño de 40 [°C] y 70 [%] de humedad relativa. Se desprecia el efecto del CO₂ en esta estimación preliminar.</p>
+
+<p>ṁ<sub>as</sub> = (100.37 − 5.168)(0.05)/(0.28705 × 313.15)</p>
+
+<p>ṁ<sub>as</sub> = 0.05295 [kg/s].</p>
+
+<h4>Agua recuperada por condensación</h4>
+
+<p>W = 0.622p<sub>v</sub>/(P − p<sub>v</sub>)</p>
+
+<p>W<sub>entrada</sub> = 0.02748 [kg/kg de aire seco].</p>
+
+<p>W<sub>salida</sub> = 0.00771 [kg/kg de aire seco].</p>
+
+<p>ṁ<sub>cond</sub> = 0.05295(0.02748 − 0.00771) × 3600</p>
+
+<p><strong>Agua condensada estimada: 3.77 [kg/h].</strong></p>
+
+<h4>Coeficiente de condensación mediante Nusselt</h4>
+
+<p>Se considera una superficie vertical de longitud de 0.50 [m] y una diferencia de temperatura de película de 5 [K], evaluando las propiedades del líquido aproximadamente a 27.5 [°C].</p>
+
+<table>
+<tr><th>Propiedad</th><th>Valor</th></tr>
+<tr><td>Densidad del líquido</td><td>996.3 [kg/m³]</td></tr>
+<tr><td>Densidad del vapor saturado a 30 [°C]</td><td>0.0304 [kg/m³]</td></tr>
+<tr><td>Conductividad térmica del líquido</td><td>0.6105 [W/(m K)]</td></tr>
+<tr><td>Viscosidad dinámica</td><td>0.00084165 [Pa s]</td></tr>
+<tr><td>Calor latente corregido</td><td>2 444 212 [J/kg]</td></tr>
+</table>
+
+<p>h = 0.943[(9.81 × 996.3 × (996.3 − 0.0304) × 0.6105<sup>3</sup> × 2444212)/(0.00084165 × 5 × 0.50)]<sup>1/4</sup></p>
+
+<p><strong>Resultado de Nusselt: 6717 [W/(m² K)].</strong></p>
+
+<p>Este coeficiente corresponde a la película de condensado bajo la hipótesis de vapor puro. En el gas de salida del biorreactor hay aire y CO₂ no condensables, que introducen resistencias adicionales de transferencia de calor y masa.</p>
+
+<h4>Carga térmica y área del condensador</h4>
+
+<p>La entalpía del aire húmedo se estima mediante:</p>
+
+<p>h = 1.006T + W(2501 + 1.86T)</p>
+
+<p>h<sub>entrada</sub> = 100.44 [kJ/kg de aire seco].</p>
+
+<p>h<sub>salida</sub> = 29.47 [kJ/kg de aire seco].</p>
+
+<p>Descontando la entalpía del condensado líquido que sale a 10 [°C]:</p>
+
+<p>Q̇ = 0.05295[100.44 − 29.47 − (0.02748 − 0.00771)(4.18)(10)]</p>
+
+<p><strong>Carga térmica estimada: 3.71 [kW].</strong></p>
+
+<p>Se adopta preliminarmente un coeficiente global supuesto de 100 [W/(m² K)], considerando la presencia de gases no condensables.</p>
+
+<p>ΔT<sub>ml</sub> = (23 − 8)/ln(23/8) = 14.20 [K].</p>
+
+<p>A = 3714/(100 × 14.20)</p>
+
+<p><strong>Área requerida aproximada: 2.62 [m²].</strong></p>
+
+<p>Se propone un condensador de acero inoxidable 316L con área de intercambio de 3 [m²] y drenaje sanitario independiente.</p>
+
+<p>El área es una estimación preliminar basada en la diferencia media logarítmica de temperaturas y un coeficiente global supuesto. El diseño definitivo requiere analizar la condensación con gases no condensables y verificar el equipo con el fabricante.</p>
+
+<h3>6.4. Dimensionamiento y selección de la caldera</h3>
+
+<p>La demanda máxima de vapor durante la esterilización se limita a 600 [kg/h]. Se considera una demanda auxiliar supuesta de 50 [kg/h] para otros servicios simultáneos de limpieza y calentamiento.</p>
+
+<table>
+<tr><th>Servicio</th><th>Demanda [kg/h]</th></tr>
+<tr><td>Esterilización SIP</td><td>600</td></tr>
+<tr><td>Servicios auxiliares</td><td>50</td></tr>
+<tr><td>Demanda simultánea</td><td>650</td></tr>
+<tr><td>Margen de diseño</td><td>20 [%]</td></tr>
+<tr><td>Demanda de diseño</td><td>780</td></tr>
+</table>
+
+<p>ṁ<sub>v,diseño</sub> = (600 + 50)(1.20)</p>
+
+<p><strong>Resultado: 780 [kg/h].</strong></p>
+
+<h4>Potencia térmica de la caldera</h4>
+
+<p>Se considera agua de alimentación precalentada a 80 [°C]. De las tablas de propiedades del agua se obtiene una entalpía aproximada de 335 [kJ/kg] para la alimentación y 2716.5 [kJ/kg] para el vapor saturado a 2.5 [bar abs].</p>
+
+<p>Δh = 2716.5 − 335 = 2381.5 [kJ/kg].</p>
+
+<p>Q̇ = (780 × 2381.5)/3600</p>
+
+<p><strong>Potencia térmica requerida: 516.0 [kW].</strong></p>
+
+<h4>Conversión a caballos caldera</h4>
+
+<p>1 [BHP] = 9.81 [kW].</p>
+
+<p>BHP = 516.0/9.81</p>
+
+<p><strong>Resultado: 52.60 [BHP].</strong></p>
+
+<p>Se selecciona una caldera pirotubular de capacidad nominal de 60 [BHP], equivalente a 588.6 [kW] de potencia térmica útil.</p>
+
+<p>Su capacidad estimada bajo las condiciones de alimentación y vapor adoptadas es:</p>
+
+<p>ṁ<sub>nominal</sub> = (588.6 × 3600)/2381.5 ≈ 890 [kg/h].</p>
+
+<p>Esta capacidad supera la demanda de diseño de 780 [kg/h]. La selección se considera preliminar y debe verificarse con las especificaciones del fabricante.</p>
+
+<h4>Consumo de combustible</h4>
+
+<p>Se propone utilizar gas LP, sujeto a disponibilidad local, con un poder calorífico inferior de 47 300 [kJ/kg] y una eficiencia térmica supuesta de 85 [%].</p>
+
+<p>ṁ<sub>combustible</sub> = (Q̇ × 3600)/(η × PCI)</p>
+
+<p>ṁ<sub>combustible</sub> = (516.0 × 3600)/(0.85 × 47300)</p>
+
+<p><strong>Consumo estimado de gas LP a la demanda de diseño: 46.20 [kg/h].</strong></p>
+
+<table>
+<tr><th>Especificación</th><th>Selección preliminar</th></tr>
+<tr><td>Tipo de caldera</td><td>Pirotubular</td></tr>
+<tr><td>Capacidad nominal</td><td>60 [BHP]</td></tr>
+<tr><td>Potencia útil nominal</td><td>588.6 [kW]</td></tr>
+<tr><td>Demanda de vapor de diseño</td><td>780 [kg/h]</td></tr>
+<tr><td>Combustible</td><td>Gas LP</td></tr>
+<tr><td>Eficiencia supuesta</td><td>85 [%]</td></tr>
+<tr><td>Consumo de combustible a demanda de diseño</td><td>46.20 [kg/h]</td></tr>
+</table>
+
+<h3>Conclusión del Tema 6</h3>
+
+<p>El sistema de esterilización mediante vapor permite calentar el medio de cultivo hasta 121 [°C]. Se selecciona una válvula limitada a 600 [kg/h], obteniendo un tiempo de calentamiento de 57 [min] y reduciendo la demanda pico de vapor.</p>
+
+<p>Se propone una caldera pirotubular de 60 [BHP] y un condensador sanitario de gases de salida con área preliminar de 3 [m²]. Estos equipos complementan el diseño térmico del biorreactor para la producción de <i>Saccharomyces cerevisiae</i>.</p>
+
+<h3>Referencias consultadas</h3>
+
+<ul>
+<li><a href="https://jacattzin.github.io/biorreactor-br01/" target="_blank">Castillo Torres (2026). Aplicación Biorreactor BR-01.</a></li>
+
+<li><a href="https://www.nist.gov/srd/nistir-5078" target="_blank">NISTIR 5078. Propiedades termodinámicas del agua y vapor.</a></li>
+
+<li><a href="https://handbook.ashrae.org/Handbooks/F25/SI/f25_ch01/f25_ch01_si.aspx" target="_blank">ASHRAE Handbook. Capítulo 1: Psicrometría y propiedades del agua.</a></li>
+
+<li><a href="https://www.ipcc-nggip.iges.or.jp/presentation/221109_2_IPCC_Inventory_Software_Energy.pdf" target="_blank">IPCC. Valores caloríficos de combustibles.</a></li>
+</ul>
+
 </body>
 </html>
