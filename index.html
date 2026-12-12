@@ -587,6 +587,206 @@
 <p>Este resultado considera la transferencia a través del aire y desprecia la radiación y los efectos de borde.</p>
 
 <p>Referencias: <a href="https://jacattzin.github.io/biorreactor-br01/">Biorreactor BR-01, Castillo Torres (2026)</a>; correlación de Hollands para recintos horizontales, y propiedades del aire de Korean Register.</p>
+<hr>
 
+<h2>Tema 4. Radiación térmica</h2>
+
+<h3>4.1. Ley de Planck</h3>
+
+<p>La ley de Planck describe la distribución espectral de la energía emitida por un cuerpo negro en función de su temperatura y longitud de onda.</p>
+
+<p><i>E</i><sub>λ,b</sub> = <i>C</i><sub>1</sub> / {<i>λ</i><sup>5</sup>[exp(<i>C</i><sub>2</sub>/(<i>λT</i>)) − 1]}</p>
+
+<p>Para la chaqueta durante la esterilización, se considera una temperatura de 400 [K] y una longitud de onda de 7.2445 [µm].</p>
+
+<p><i>E</i><sub>λ,b</sub> = (3.74177 × 10<sup>8</sup>) / {7.2445<sup>5</sup>[exp(14387.77/(7.2445 × 400)) − 1]}</p>
+
+<p><strong>Resultado: 131.76 [W/(m² µm)].</strong></p>
+
+<h3>4.2. Ley de desplazamiento de Wien</h3>
+
+<p><i>λ</i><sub>máx</sub> = 2897.8 / <i>T</i></p>
+
+<p>Para la chaqueta SIP:</p>
+
+<p><i>λ</i><sub>máx</sub> = 2897.8 / 400</p>
+
+<p><strong>Resultado: 7.24 [µm].</strong></p>
+
+<h3>4.3. Ley de Stefan-Boltzmann</h3>
+
+<p><i>E</i><sub>b</sub> = <i>σT</i><sup>4</sup></p>
+
+<p><i>σ</i> = 5.67 × 10<sup>−8</sup> [W/(m² K⁴)]</p>
+
+<p><i>E</i><sub>b</sub> = (5.67 × 10<sup>−8</sup>)(400)<sup>4</sup></p>
+
+<p><strong>Resultado: 1451.52 [W/m²].</strong></p>
+
+<p>El resultado coincide, dentro del redondeo, con los 1452 [W/m²] obtenidos en BR-01.</p>
+
+<h3>4.4. Comparación de espectros de emisión</h3>
+
+<p>Las cuatro simulaciones se realizaron con emisividad de 0.3 y temperatura de los alrededores de 298 [K].</p>
+
+<table>
+<tr>
+<th>Fuente</th>
+<th><i>T</i> [K]</th>
+<th><i>λ</i><sub>máx</sub> [µm]</th>
+<th><i>E</i><sub>b</sub> [W/m²]</th>
+<th>Banda [µm]</th>
+<th>Fracción [%]</th>
+</tr>
+<tr>
+<td>Sol</td>
+<td>5800</td>
+<td>0.50</td>
+<td>64.17 × 10<sup>6</sup></td>
+<td>0.4–0.7</td>
+<td>36.8</td>
+</tr>
+<tr>
+<td>Flama</td>
+<td>1500</td>
+<td>1.93</td>
+<td>0.29 × 10<sup>6</sup></td>
+<td>1–5</td>
+<td>82.1</td>
+</tr>
+<tr>
+<td>Chaqueta SIP</td>
+<td>400</td>
+<td>7.24</td>
+<td>1452</td>
+<td>2.7–100</td>
+<td>99.7</td>
+</tr>
+<tr>
+<td>Fermentador</td>
+<td>303</td>
+<td>9.56</td>
+<td>478</td>
+<td>2.7–100</td>
+<td>99.5</td>
+</tr>
+</table>
+
+<p>Al aumentar la temperatura, la longitud de onda de máxima emisión disminuye y aumenta la energía emitida.</p>
+
+<figure>
+<img src="radiación-sol.png" style="max-width:100%;" alt="Espectro de radiación solar">
+<figcaption>Figura 10. Espectro de radiación del Sol mediante BR-01.</figcaption>
+</figure>
+
+<figure>
+<img src="radiación-llama.png" style="max-width:100%;" alt="Espectro de radiación de una flama">
+<figcaption>Figura 11. Espectro de radiación de una flama.</figcaption>
+</figure>
+
+<figure>
+<img src="radiacion-sip.png" style="max-width:100%;" alt="Radiación de la chaqueta SIP">
+<figcaption>Figura 12. Espectro de radiación de la chaqueta durante SIP.</figcaption>
+</figure>
+
+<figure>
+<img src="radiacion-fermentador.png" style="max-width:100%;" alt="Radiación del fermentador">
+<figcaption>Figura 13. Espectro de radiación del fermentador.</figcaption>
+</figure>
+
+<h3>4.5. Fracción de radiación fotosintéticamente activa</h3>
+
+<p>La radiación fotosintéticamente activa (PAR) corresponde al intervalo de 0.4 a 0.7 [µm].</p>
+
+<p><i>F</i><sub>PAR</sub> = <i>F</i><sub>0→0.7</sub> − <i>F</i><sub>0→0.4</sub></p>
+
+<p>Mediante la integración de la distribución de Planck para el Sol a 5800 [K]:</p>
+
+<p><i>F</i><sub>PAR</sub> = (23.59 × 10<sup>6</sup>)/(64.16 × 10<sup>6</sup>) × 100</p>
+
+<p><strong>Resultado: 36.8 [%].</strong></p>
+
+<p>Esta fracción es relevante para los fotobiorreactores. Sin embargo, el organismo seleccionado, <i>Saccharomyces cerevisiae</i>, no realiza fotosíntesis.</p>
+
+<h3>4.6. Ley de Kirchhoff y propiedades radiativas</h3>
+
+<p><i>α</i> + <i>ρ</i> + <i>τ</i> = 1</p>
+
+<p>Para una superficie opaca, <i>τ</i> = 0. Considerando una superficie gris, la absortividad y la emisividad se consideran iguales, de acuerdo con la aproximación de Kirchhoff.</p>
+
+<p><i>α</i> = <i>ε</i></p>
+
+<p><i>ρ</i> = 1 − <i>ε</i></p>
+
+<h3>4.7. Selección del acabado exterior</h3>
+
+<p>Se comparan el aluminio y la pintura a una temperatura superficial de 318 [K] y alrededores de 313 [K], despreciando la radiación solar directa para este análisis de la chaqueta durante SIP.</p>
+
+<p><i>q</i>″<sub>rad</sub> = <i>εσ</i>(<i>T</i><sub>s</sub><sup>4</sup> − <i>T</i><sub>alr</sub><sup>4</sup>)</p>
+
+<h4>Aluminio</h4>
+
+<p><i>ε</i> = 0.1</p>
+
+<p><i>q</i>″<sub>rad</sub> = 0.1(5.67 × 10<sup>−8</sup>)(318<sup>4</sup> − 313<sup>4</sup>)</p>
+
+<p><strong>Resultado: 3.56 [W/m²].</strong></p>
+
+<figure>
+<img src="radiación-aluminio.png" style="max-width:100%;" alt="Radiación del aluminio">
+<figcaption>Figura 14. Comportamiento radiativo del acabado de aluminio.</figcaption>
+</figure>
+
+<h4>Pintura</h4>
+
+<p><i>ε</i> = 0.9</p>
+
+<p><i>q</i>″<sub>rad</sub> = 0.9(5.67 × 10<sup>−8</sup>)(318<sup>4</sup> − 313<sup>4</sup>)</p>
+
+<p><strong>Resultado: 32.05 [W/m²].</strong></p>
+
+<figure>
+<img src="radiacion-pintura.png..png" style="max-width:100%;" alt="Radiación del acabado de pintura">
+<figcaption>Figura 15. Comportamiento radiativo del acabado de pintura.</figcaption>
+</figure>
+
+<table>
+<tr>
+<th>Propiedad</th>
+<th>Aluminio</th>
+<th>Pintura</th>
+</tr>
+<tr>
+<td>Emisividad, <i>ε</i></td>
+<td>0.1</td>
+<td>0.9</td>
+</tr>
+<tr>
+<td>Absortividad, <i>α</i></td>
+<td>0.1</td>
+<td>0.9</td>
+</tr>
+<tr>
+<td>Reflectividad, <i>ρ</i></td>
+<td>0.9</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>Flujo radiativo [W/m²]</td>
+<td>3.56</td>
+<td>32.05</td>
+</tr>
+<tr>
+<td><i>h</i><sub>rad</sub> [W/(m² K)]</td>
+<td>0.71</td>
+<td>6.41</td>
+</tr>
+</table>
+
+<p><strong>Selección:</strong> se elige el acabado de pintura con emisividad de 0.9 y aislamiento de lana mineral de 100 [mm]. La pintura permite una mayor disipación de calor por radiación y favorece una menor temperatura superficial, aunque incrementa las pérdidas radiativas a igual temperatura.</p>
+
+<p>Esta selección es coherente con el resultado del Tema 2, donde la temperatura superficial fue de 44.5 [°C], inferior al límite de 45 [°C] establecido para el ejercicio.</p>
+
+<p>Fuente: <a href="https://jacattzin.github.io/biorreactor-br01/">Aplicación Biorreactor BR-01</a>, Castillo Torres (2026), y material de referencia del proyecto.</p>
 </body>
 </html>
